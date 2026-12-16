@@ -60,10 +60,6 @@ public class LevelAttempt {
         this.coinsAwarded = 0L;
     }
 
-    void expired(Instant now) {
-        finish(AttemptStatus.EXPIRED, now);
-    }
-
     private void finish(AttemptStatus to, Instant now) {
         if (status != AttemptStatus.STARTED) {
             throw new IllegalStateException("attempt already " + status);

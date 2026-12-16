@@ -92,10 +92,8 @@ public class LevelService {
             if (a.getStatus() == AttemptStatus.WON || a.getStatus() == AttemptStatus.LOST) {
                 return Result.of(a, true); // same request again: answer as before, pay nothing
             }
-            if (a.getStatus() == AttemptStatus.EXPIRED || now.isAfter(a.getExpiresAt())) {
-                if (a.getStatus() == AttemptStatus.STARTED) {
-                    a.expired(now);
-                }
+            if (now.isAfter(a.getExpiresAt())) {
+                // The attempt stays STARTED in the table; expiry is decided by expires_at alone.
                 throw new GameException(HttpStatus.CONFLICT, "ATTEMPT_EXPIRED", "attempt expired");
             }
 
