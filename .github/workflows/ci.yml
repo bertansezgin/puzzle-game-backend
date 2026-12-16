@@ -12,6 +12,9 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-      # Testcontainers starts PostgreSQL and Redis on the runner's Docker.
+      # Testcontainers starts PostgreSQL and Redis on the runner's Docker. The runner is thrown away
+      # after the job, so Ryuk (the cleanup container, pulled from Docker Hub) is not needed.
       - run: ./mvnw -B verify
+        env:
+          TESTCONTAINERS_RYUK_DISABLED: "true"
       - run: docker build -t puzzle-game-backend .

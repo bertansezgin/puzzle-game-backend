@@ -14,16 +14,19 @@ import org.testcontainers.utility.DockerImageName;
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
+	/** Official images through the AWS public mirror, which has no Docker Hub pull limit. */
+	static final String IMAGES = "public.ecr.aws/docker/library/";
+
 	@Bean
 	@ServiceConnection
 	PostgreSQLContainer postgresContainer() {
-		return new PostgreSQLContainer(DockerImageName.parse("postgres:17-alpine"));
+		return new PostgreSQLContainer(DockerImageName.parse(IMAGES + "postgres:17-alpine").asCompatibleSubstituteFor("postgres"));
 	}
 
 	@Bean
 	@ServiceConnection(name = "redis")
 	GenericContainer<?> redisContainer() {
-		return new GenericContainer<>(DockerImageName.parse("redis:7-alpine")).withExposedPorts(6379);
+		return new GenericContainer<>(DockerImageName.parse(IMAGES + "redis:7-alpine")).withExposedPorts(6379);
 	}
 
 	@Bean
