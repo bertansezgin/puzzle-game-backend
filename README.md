@@ -51,7 +51,10 @@ OpenAPI description: `/v3/api-docs`.
 **The client is not trusted.** Starting a level returns an attempt id issued by the server. Finishing
 must send that id back. Before paying, the server checks that the attempt belongs to the caller, is
 still open, has not expired (30 min), lasted at least 5 seconds, and that the score is possible on
-that level. A made-up result has no attempt to attach to.
+that level. A result with no issued attempt, an impossible score or a repeat earns nothing. The
+server does not check that the level was really played: a client that waits 5 seconds and sends a
+possible score gets paid. Closing that gap needs the game to send its moves so the server can replay
+them, which is out of scope here.
 
 **Rewards are paid once.** The attempt id is also the idempotency key. If the client times out and
 sends the same finish again, it gets the first answer back with `replayed: true` and no new coins.
